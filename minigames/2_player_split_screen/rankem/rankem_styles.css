@@ -1,0 +1,80 @@
+body {
+	font-size: 20pt;
+}
+#homeless {
+	position: absolute;
+}
+#p1 {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+.playerFirstChild {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+#toRank {
+	display: grid;
+	grid-template: repeat(3, 2em) / auto 30vh;
+	justify-content: center;
+	justify-items: center;
+	gap: 10px;
+}
+.guess {
+	display: flex;
+	align-items: center;
+	border: thin dashed white;
+	box-sizing: border-box;
+	width: 100%;
+	background: lightgray;
+	padding-left: 10px;
+}
+#namesPool {
+	display: flex;
+	gap: 10px;
+	margin: 10px;
+	padding: 0px;
+}
+.name {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	padding: 10px;
+	background: white;
+}
+.selected {
+	background: lime;
+}
+#p2 {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+#hint {
+	font-size: 28pt;
+}
+#ranked {
+	display: grid;
+	grid-template: repeat(3, auto) / auto 30vh 30vh;
+	justify-items: center;
+	gap: 10px;
+}
+#ranked .guess {
+	color: blue;
+}
+.ranked {
+	display: flex;
+	align-items: center;
+	border: thin solid white;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 5px;
+	background: lightgray;
+}
+#ok {
+	margin: 20px;
+	width: 5em;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<link rel="icon" href="/favicon.png"/>
+	<link rel="stylesheet" href="rankem_styles.css"/>
+	</style>
+</head>
+<body>
+<!-- SPECIAL CHARACTERS ♡○× -->
+	<div id="p1">
+		<div class="playerFirstChild">
+			<div id="listener">
+				<div class="prompt speech-bubble" id="question">Who is ?</div>
+				<div id="toRank">
+					<span>1<sup>st</sup></span>
+					<div class="guess" id="guessFirst"></div>
+					<span>2<sup>nd</sup></span>
+					<div class="guess" id="guessSecond"></div>
+					<span>3<sup>rd</sup></span>
+					<div class="guess" id="guessThird"></div>
+				</div>
+				<div id="namesPool"></div>
+			</div>
+		</div>
+	</div>
+	<div id="border"></div>
+	<div id="p2">
+		<div class="playerFirstChild">
+				<div class="prompt speech-bubble" id="hint"></div>
+				<div id="ranked">
+					<span>1<sup>st</sup></span>
+					<div class="ranked" id="first"></div>
+					<div class="guess" id="guessFirstClone"></div>
+					<span>2<sup>nd</sup></span>
+					<div class="ranked" id="second"></div>
+					<div class="guess" id="guessSecondClone"></div>
+					<span>3<sup>rd</sup></span>
+					<div class="ranked" id="third"></div>
+					<div class="guess" id="guessThirdClone"></div>
+				</div>
+				<button id="ok">OK</button>
+		</div>
+	</div>
+	<div id="homeless"></div>
+</body>
+<script type="module" src="rankem_main.js">
+</script>
+</html>
