@@ -41,14 +41,17 @@ class Quiz {
 			case "past":
 				switch (type) {
 					case "statement":
+						sentence = `${subjectRich} ${verb.past} ${verb.tail}.`;
 						break;
 					case "yes_no_question":
+						sentence = `Did ${subjectRich} ${verb.present} ${verb.tail}?`;
 						break;
 					case "wh_question":
+						sentence = `${hdWh.drawOne()} did ${subjectRich} ${verb.present}?`;
 						break;
 				}
 				break;
-			case "past_progressive":
+			case "present_progressive":
 				switch (type) {
 					case "statement":
 						break;
