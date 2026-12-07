@@ -1,0 +1,61 @@
+#prompter {
+	display: flex;
+	flex-direction:column;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	padding: 20px;
+	gap: 20px;
+}
+#sentence_clone {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 10vw;
+	background: green;
+	color: white;
+	border-radius: .4em;
+	padding: 5px 15px;
+	margin: 5px 5px 30px 5px;
+}
+#ok {
+	font-size: x-large;
+	padding: 10px;
+}
+#listener {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	padding: 20px;
+	gap: 20px;
+}
+#sentence {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 10vw;
+	background: green;
+	color: white;
+	border-radius: .4em;
+	padding: 5px 15px;
+	margin: 5px 5px 30px 5px;
+}
+#erase {
+	font-size: large;
+	padding: 10px;
+	color: red;
+}
+#words {
+	display: grid;
+	grid-template-columns: repeat(5, auto);
+	gap: 10px;
+	justify-content: center;
+	justify-items: center;
+}
+.word {
+	font-family: mext;
+	font-weight: bold;
+	font-size: x-large;
+	padding: 10px;
+	min-width: 2em;
+}

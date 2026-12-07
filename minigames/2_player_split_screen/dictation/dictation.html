@@ -3,12 +3,23 @@
 <head>
 	<link rel="icon" href="/favicon.png"/>
 	<meta charset="utf-8">
+	<link rel="stylesheet" href="dictation_styles.css"/>
 </head>
 <body>
 	<div id="p1">
+		<div id="prompter">
+			<div id="prompt" class="prompt speech-bubble"></div>
+			<div id="sentence_clone" class="prompt"></div>
+			<button id="ok">OK</button>
+		</div>
 	</div>
 	<div id="border"></div>
 	<div id="p2">
+		<div id="listener">
+			<div id="sentence" class="prompt"></div>
+			<button id="erase">X Erase</button>
+			<div id="words"></div>
+		</div>
 	</div>
 </body>
 <script type="module">

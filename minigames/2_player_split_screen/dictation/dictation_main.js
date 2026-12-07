@@ -1,19 +1,38 @@
+import Split_Screen from "../2p_split_screen.mjs";
 import HatDraw from "../../js_modules/HatDraw.mjs";
 import ThirdPerson from "./mike_likes_bikes.mjs";
+import presentProgressiveGenerator from "./present_progressive.mjs";
 import NAMES from "./names.mjs";
 import VERBS from "./verbs.mjs";
 
-class Quiz {
+class Sentence {
 	constructor() {
 		let tense = hdTenses.drawOne();
+		let verb = null;
+		if (tense === "present" || tense === "past") {
+			while (verb === null) {
+				let rVerb = hdVerbs.drawOne();
+				if (rVerb[tense] !== "") {
+					verb = rVerb;
+				}
+			}
+		}
 		let type = hdTypes.drawOne();
 		let subject = hdSubjects.drawOne();
+		if (subject === "I" && type.indexOf("question") !== -1) {
+			console.log("!!!no rhetorical questions, please");
+			subject = "you";
+		}
+		if (subject === "we" && type.indexOf("question") !== -1) {
+			console.log("!!!no rhetorical questions, please");
+			subject = "they";
+		}
+		let do_or_does = (subject === "he" || subject === "she")?"does":"do";
 		let subjectRich = richSubject(subject);
-		let verb = hdVerbs.drawOne();
+		console.log(tense, type, subject, verb);
 		let sentence = "";
 		switch (tense) {
 			case "present":
-				let do_or_does = (subject === "he" || subject === "she")?"does":"do";
 				switch (type) {
 					case "statement":
 						if (subject !== "he" && subject !== "she") {
@@ -23,19 +42,30 @@ class Quiz {
 						}
 						break;
 					case "yes_no_question":
-						if (subject === "I" || subject === "we") { //yes/no questions with I and we are weird
-							sentence = `${do_or_does} you ${verb.present} ${verb.tail}?`; //replace them with you
-						} else {
-							sentence = `${do_or_does} ${subjectRich} ${verb.present} ${verb.tail}?`;
-						}
+						sentence = `${do_or_does} ${subjectRich} ${verb.present} ${verb.tail}?`;
 						break;
 					case "wh_question":
-						if (subject === "I" || subject === "we") { //wh- questions with I and we are weird
-							sentence = `${hdWh.drawOne()} ${do_or_does} you ${verb.present}?`;
-						} else {
-							sentence = `${hdWh.drawOne()} ${do_or_does} ${subjectRich} ${verb.present}?`;
+						let wh_choice = null; //this will choose a random available wh type
+						while (wh_choice === null) {
+							let rWh = hdWh.drawOne();
+							if (verb[rWh] !== "") {
+								wh_choice = rWh;
+							}
 						}
-						break;
+						switch (wh_choice) {
+							case "what":
+								sentence = `${verb.what} ${do_or_does} ${subjectRich} ${verb.present}?`;
+								break;
+							case "how_many":
+								sentence = `${verb.how_many} ${do_or_does} ${subjectRich} ${verb.present}?`;
+								break;
+							case "who":
+								sentence = `Who ${verb.third_person} ${verb.tail}?`;
+								break;
+							default:
+								sentence = `${verb[wh_choice]} ${do_or_does} ${subjectRich} ${verb.present} ${verb.tail}?`;
+								break;
+						}
 				}
 				break;
 			case "past":
@@ -44,30 +74,56 @@ class Quiz {
 						sentence = `${subjectRich} ${verb.past} ${verb.tail}.`;
 						break;
 					case "yes_no_question":
-						sentence = `Did ${subjectRich} ${verb.present} ${verb.tail}?`;
+						sentence = `did ${subjectRich} ${verb.present} ${verb.tail}?`;
 						break;
 					case "wh_question":
-						sentence = `${hdWh.drawOne()} did ${subjectRich} ${verb.present}?`;
-						break;
+						let wh_choice = null; //this will choose a random available wh type
+						while (wh_choice === null) {
+							let rWh = hdWh.drawOne();
+							if (verb[rWh] !== "") {
+								wh_choice = rWh;
+							}
+						}
+						console.log(wh_choice, verb[wh_choice]);
+						switch (wh_choice) {
+							case "what":
+								sentence = `${verb.what} did ${subjectRich} ${verb.present}?`;
+								break;
+							case "how_many":
+								sentence = `${verb.how_many} did ${subjectRich} ${verb.present}?`;
+								break;
+							case "who":
+								sentence = `Who ${verb.past} ${verb.tail}?`;
+								break;
+							default:
+								sentence = `${verb[wh_choice]} did ${subjectRich} ${verb.present} ${verb.tail}?`;
+								break;
+						}
 				}
 				break;
 			case "present_progressive":
-				switch (type) {
-					case "statement":
-						break;
-					case "yes_no_question":
-						break;
-					case "wh_question":
-						break;
-				}
+				sentence = presentProgressiveGenerator(subject, type);
+				sentence = sentence.replace(subject, subjectRich);
 				break;
 		}
-		console.log(sentence.charAt(0).toUpperCase()+sentence.slice(1));
+		this.sentence = sentence;
 	}
-}
 
-function setup() {
-	new Quiz();
+	render() {
+		document.getElementById("prompt").innerHTML = this.sentence.charAt(0).toUpperCase() + this.sentence.slice(1);
+	}
+
+	add_to_words() {
+		let noPunctuation = this.sentence.slice(0,-1); //remove punctuation first
+		noPunctuation.split(" ").forEach(function (word) {
+			let button = document.createElement("button");
+			button.value = word;
+			button.innerHTML = word;
+			button.classList.add("word");
+			button.addEventListener("pointerdown", buttonWordPointerdownHander);
+			divWords.appendChild(button);
+		});
+	}
 }
 
 function richSubject (subject) {
@@ -98,7 +154,65 @@ function richSubject (subject) {
 	}
 }
 
-const TENSES = ["present", "present", "past", "present_progressive"]; //weighted toward present tense
+function setup() {
+	quiz = new Sentence();
+	wrong = new Sentence();
+	quiz.render();
+	//clear old words
+	while (divWords.firstChild) {
+		divWords.removeChild(divWords.firstChild);
+	}
+	while (divSentence.firstChild) {
+		divSentence.removeChild(divSentence.firstChild);
+	}
+	while (divSentenceClone.firstChild) {
+		divSentenceClone.removeChild(divSentenceClone.firstChild);
+	}
+	quiz.add_to_words();
+	wrong.add_to_words();
+	//shuffle them around
+	let divTemp = document.createElement("div");
+	let allWordButtons = Array.from(document.querySelectorAll(".word"));
+	console.log(allWordButtons);
+	while (allWordButtons.length > 0) {
+		let rButton = allWordButtons.splice([Math.floor(Math.random()*allWordButtons.length)], 1)[0];
+		divTemp.appendChild(rButton);
+	}
+	while (divTemp.firstChild) {
+		divWords.appendChild(divTemp.firstChild);
+	}
+	//add punctuation buttons at the end;
+	let buttonPeriod = document.createElement("button");
+	let buttonQuestionMark = document.createElement("button");
+	buttonPeriod.value = ".";
+	buttonPeriod.innerHTML = ".";
+	buttonPeriod.classList.add("word");
+	buttonPeriod.addEventListener("pointerdown", buttonWordPointerdownHander);
+	buttonQuestionMark.value = "?";
+	buttonQuestionMark.innerHTML = "?";
+	buttonQuestionMark.classList.add("word");
+	buttonQuestionMark.addEventListener("pointerdown", buttonWordPointerdownHander);
+	divWords.append(buttonPeriod);
+	divWords.append(buttonQuestionMark);
+}
+
+function buttonWordPointerdownHander(ev) {
+	this.disabled = true;
+	if (divSentence.textContent === "") {
+		divSentence.innerHTML += this.value.charAt(0).toUpperCase() + this.value.slice(1);
+		divSentenceClone.innerHTML += this.value.charAt(0).toUpperCase() + this.value.slice(1);
+	} else {
+		if (this.value === "." || this.value === "?") {
+			divSentence.innerHTML += this.value;
+			divSentenceClone.innerHTML += this.value;
+		} else {
+			divSentence.innerHTML += " "+this.value;
+			divSentenceClone.innerHTML += " "+this.value;
+		}
+	}
+}
+
+const TENSES = ["present", "past", "present_progressive"];
 const TYPES = ["statement", "statement", "statement", "yes_no_question", "yes_no_question", "wh_question"];//weighted towards statements, then yes/no questions, then wh- questions
 const SUBJECTS = ["I", "you", "he", "she", "yous", "we", "they"];  //"yous" refers to the plural you
 const hdTenses = new HatDraw(TENSES);
@@ -109,12 +223,35 @@ const hdYous = new HatDraw(["you all", "you two", "you and name"]);
 const hdWes = new HatDraw(["we", "you and I"]);
 const hdTheys = new HatDraw(["they", "name and name"]);
 const hdVerbs = new HatDraw(VERBS);
-const hdWh = new HatDraw(["Who", "What", "When", "Where", "Why", "How", "How many"]);
+const hdWh = new HatDraw(["who", "what", "what_time", "when", "where", "why", "how_much", "how_many", "how_often", "how_long"]);
+const GAME = new Split_Screen(document.getElementById("p1"), document.getElementById("p2"));
+const divWords = document.getElementById("words");
+const divSentence = document.getElementById("sentence");
+const divSentenceClone = document.getElementById("sentence_clone");
 
-setup();
+let quiz = null;
+let wrong = null;
 
 document.addEventListener("keydown", function (ev) {
 	if (ev.key === "Enter") {
 		setup();
 	}
 });
+
+document.getElementById("ok").addEventListener("pointerdown", function () {
+	GAME.swap();
+	setup();
+});
+
+document.getElementById("erase").addEventListener("pointerdown", function () {
+	while (divSentence.firstChild) {
+		divSentence.removeChild(divSentence.firstChild);
+	}
+	while (divSentenceClone.firstChild) {
+		divSentenceClone.removeChild(divSentenceClone.firstChild);
+	}
+	document.querySelectorAll(".word").forEach(button => button.disabled = false);
+});
+
+setup();
+
