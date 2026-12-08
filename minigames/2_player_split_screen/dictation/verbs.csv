@@ -1,14 +1,53 @@
 present,third_person,past,tail,who,what,what_time,when,where,why,how_much,how_many,how_often,how_long
-like,likes,,cats,who,what animal,,,,why,how much
-like,likes,,dogs,who,what animal,,,,why,how much
-want,wants,wanted,a book,who,what book,,,,why,,how many books
-have,has,had,a pet,who,what pet,,,,,,how many pets
-play,plays,played,soccer,who,what sport,what time,when,where,,,,how often,how long
+catch,catches,caught,bugs,who,what bug,,when,where,,,how many bugs,how often,
+come to,comes to,came to,school by bike,who,,what time,when,,,,,how often,
+cook,cooks,cooked,breakfast,who,what food,what time,when,,,,,how often,
+cook,cooks,cooked,dinner,who,what food,what time,when,,,,,how often,
+drink,drinks,drank,coffee,who,what,,,,,how much coffe,how many cups of coffee,how often,
+drink,drinks,drank,juice,who,what,,,,,how much juice,how many cans of soda,how often,
+enjoy,enjoys,enjoyed,camping,who,,,,,why,how much,,,
+enjoy,enjoys,enjoyed,fishing,who,,,,,why,how much,,,
+enjoy,enjoys,enjoyed,hiking,who,,,,,why,how much,,,
+enjoy,enjoys,enjoyed,shopping,who,,,,,why,how much,,,
+get up,gets up,got up,early,who,,,when,,why,,,how often,
+get up,gets up,got up,late,who,,,when,,why,,,how often,
+get,gets,got,100 on the test,who,,,when,,,,how many points,how often,
+go to,goes to,went to,bed early,who,,,,,why,,,how often,how long
+go to,goes to,went to,bed late,who,,,,,why,,,how often,how long
+go to,goes to,went to,juku,who,what juku,what time,when,,why,,,how often,how long
+go to,goes to,went to,the library,who,,what time,when,,why,,,how often,how long
+go,goes,went,camping,who,,,when,,why,,,how often,how long
+go,goes,went,fishing,who,,,when,,why,,,how often,how long
+go,goes,went,hiking,who,,,when,,why,,,how often,how long
+go,goes,went,shopping,who,,what time,when,,why,,,how often,how long
+have,has,had,a brother,who,,,,,,,how many brothers,,
+have,has,had,a pet,who,what pet,,,,,,how many pets,,
+have,has,had,a phone,who,what kind of phone,,,,,,,,
+have,has,had,a sister,who,,,,,,,how many sisters,,
+have,has,had,breakfast,who,,what time,,,,,,how often,
+like,likes,,English,who,what subject,,,,why,how much,,,
+like,likes,,animals,who,what animal,,,,why,how much,,,
+like,likes,,cats,who,what animal,,,,why,how much,,,
+like,likes,,dogs,who,what animal,,,,why,how much,,,
+like,likes,,milk,who,what drink,,,,why,how much,,,
+listen to,listens to,listened to,music,who,what music,,when,,,,,how often,
 play,plays,played,baseball,who,what sport,what time,when,where,,,,how often,how long
-play,plays,played,volleyball,who,what sport,what time,when,where,,,,how often,how long
-play,plays,played,the piano,who,what instrument,what time,when,,,,,how often,how long
+play,plays,played,soccer,who,what sport,what time,when,where,,,,how often,how long
 play,plays,played,the guitar,who,what instrument,what time,when,,,,,how often,how long
-listen to,listens to,listened to,music,who,what music,,when,,,,,how often
-walk to,walks to,walked to,school,who,where,,when,,,,,how often
-cook,cooks,cooked,breakfast,who,what food,what time,when,,,,,how often
-cook,cooks,cooked,dinner,who,what food,what time,when,,,,,how often
+play,plays,played,the piano,who,what instrument,what time,when,,,,,how often,how long
+play,plays,played,video games,who,what sport,what time,when,where,,,,how often,how long
+play,plays,played,volleyball,who,what sport,what time,when,where,,,,how often,how long
+read,reads,read,books,who,what book,,when,,,,how many,how often,
+run,runs,ran,in the hallway,who,,,when,,why,,,how often,
+speak,speaks,spoke,English,who,,,,where,,how much,,how often,how long
+study,studies,studied,Japanese,who,what subject,,when,,why,,,how often,how long
+study,studies,studied,hard,who,what subject,,when,,why,,,how often,how long
+study,studies,studied,with friends,who,what subject,,when,,why,,,how often,how long
+take out,takes out,took out,the garbage,who,,what time,when,,,,how many bags of garbage,how often,
+walk to,walks to,walked to,school,who,where,,when,,,,,how often,
+want,wants,wanted,a book,who,what book,,,,why,,how many books,,
+want,wants,wanted,a pet,who,what pet,,,,why,,how many pets,,
+wash,washes,washed,the dishes,who,,,,,,,,how often,
+watch,watches,watched,TV,who,what TV program,what time,when,,,how much,,how often,how long
+watch,watches,watched,anime,who,what anime,what time,when,,,how much,,how often,how long
+watch,watches,watched,sports,who,what sport,what time,when,,,how much,,how often,how long
