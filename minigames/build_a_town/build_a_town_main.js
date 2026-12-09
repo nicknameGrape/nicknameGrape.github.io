@@ -19,8 +19,8 @@ class Lot {
 		let c = this.canvas;
 		let cx = this.context;
 		let roadWidth = window.innerWidth*.01;
-		c.width = window.innerWidth*.3333+1;
-		c.height = window.innerHeight*.3333+1;
+		c.width = window.innerWidth*.25;
+		c.height = window.innerHeight*.30;
 		cx.clearRect(0, 0, c.width, c.height);
 		cx.fillStyle = "gray";
 		cx.fillRect(0, 0, c.width, c.height);
@@ -36,10 +36,12 @@ class Lot {
 		cx.lineTo(c.width-2, c.height-roadWidth);
 		cx.stroke();
 		if (this.buildingText !== null && this.buildingImg !== null && this.adjective !== null) {
-			fitImage(cx, this.buildingImg, c.width*.1, 0, c.width*.5, c.height*.7);
+			//fitImage(cx, this.buildingImg, c.width*.1, 0, c.width*.5, c.height*.7);
+			fitImage(cx, this.buildingImg, c.width*.1, 0, c.width*.5, c.height*.5);
 			cx.setLineDash([]);
 			cx.fillStyle = "yellow";
-			fitText(cx, this.adjective, c.width*.6, c.height*.2, c.width*.3, c.height*.5);
+			//fitText(cx, this.adjective, c.width*.6, c.height*.2, c.width*.3, c.height*.5);
+			fitText(cx, this.adjective, c.width*.1, c.height*.5, c.width*.5, c.height*.2);
 			cx.fillStyle = "white";
 			fitText(cx, this.buildingText, c.width*.1, c.height*.7, c.width*.5, c.height*.2);
 		} else {
@@ -115,7 +117,7 @@ buildings.forEach(function (b) {
 	divBuildings.appendChild(div);
 });
 //for (let i=0; i<20; i++) {
-for (let i=0; i<9; i++) {
+for (let i=0; i<12; i++) {
 	let lot = new Lot();
 	lots.push(lot);
 	lot.render();
