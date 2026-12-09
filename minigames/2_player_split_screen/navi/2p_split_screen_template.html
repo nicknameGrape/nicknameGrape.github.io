@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5MPB2T6KH"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'G-C5MPB2T6KH');
+		</script>
+	<link rel="icon" href="/favicon.png"/>
+	<meta charset="utf-8">
+</head>
+<body>
+	<div id="p1">
+	</div>
+	<div id="border"></div>
+	<div id="p2">
+	</div>
+</body>
+<script type="module">
+	import Split_Screen from "../2p_split_screen.mjs";
+	const GAME = new Split_Screen(document.getElementById("p1"), document.getElementById("p2"));
+	window.addEventListener("keydown", function (ev) {
+		if (ev.key === " ") {
+			GAME.swap();
+		}
+	});
+</script>
+</html>
