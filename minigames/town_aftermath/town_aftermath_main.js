@@ -151,9 +151,17 @@ function Disaster() {
 	}.bind(this);
 }
 
+function setup() {
+	town = new Town();
+	waitingForHand = false;
+	game.context.clearRect(0, 0, game.canvas.width, game.canvas.height);
+	fitImage(game.context, town.beforeCanvas);
+}
+
+
 window.addEventListener("keydown", function (ev) {
 	switch (ev.key) {
-		case "space":
+		case " ":
 			if (waitingForHand) {
 				cancelAnimationFrame(disaster.request);
 				game.context.fillStyle = "skyBlue";
@@ -166,10 +174,7 @@ window.addEventListener("keydown", function (ev) {
 			}
 			break;
 		case "Enter":
-			town = new Town();
-			waitingForHand = false;
-			game.context.clearRect(0, 0, game.canvas.width, game.canvas.height);
-			fitImage(game.context, town.beforeCanvas);
+			setup();
 			break;
 		case "a":
 			var b = town.buildings[town.missingIndex].img;
@@ -187,39 +192,51 @@ window.addEventListener("keydown", function (ev) {
 			break;
 		case "1":
 			size = 1;
+			setup();
 			break;
 		case "2":
 			size = 2;
+			setup();
 			break;
 		case "3":
 			size = 3;
+			setup();
 			break;
 		case "4":
 			size = 4;
+			setup();
 			break;
 		case "5":
 			size = 5;
+			setup();
 			break;
 		case "6":
 			size = 6;
+			setup();
 			break;
 		case "7":
 			size = 7;
+			setup();
 			break;
 		case "8":
 			size = 8;
+			setup();
 			break;
 		case "9":
 			size = 9;
+			setup();
 			break;
 		case "0":
 			size = 10;
+			setup();
 			break;
 		case "-":
 			size = 11;
+			setup();
 			break;
 		case "^":
 			size = 12;
+			setup();
 			break;
 	}
 });
