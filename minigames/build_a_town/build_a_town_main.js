@@ -36,14 +36,12 @@ class Lot {
 		cx.lineTo(c.width-2, c.height-roadWidth);
 		cx.stroke();
 		if (this.buildingText !== null && this.buildingImg !== null && this.adjective !== null) {
-			//fitImage(cx, this.buildingImg, c.width*.1, 0, c.width*.5, c.height*.7);
-			fitImage(cx, this.buildingImg, c.width*.1, 0, c.width*.5, c.height*.5);
+			fitImage(cx, this.buildingImg, c.width*.1, 0, c.width*.8, c.height*.5);
 			cx.setLineDash([]);
 			cx.fillStyle = "yellow";
-			//fitText(cx, this.adjective, c.width*.6, c.height*.2, c.width*.3, c.height*.5);
-			fitText(cx, this.adjective, c.width*.1, c.height*.5, c.width*.5, c.height*.2);
+			fitText(cx, this.adjective, c.width*.1, c.height*.5, c.width*.8, c.height*.2);
 			cx.fillStyle = "white";
-			fitText(cx, this.buildingText, c.width*.1, c.height*.7, c.width*.5, c.height*.2);
+			fitText(cx, this.buildingText, c.width*.1, c.height*.7, c.width*.8, c.height*.2);
 		} else {
 			cx.fillStyle = "white";
 			cx.textAlign = "center";
@@ -51,12 +49,14 @@ class Lot {
 		}
 	}
 	build() {
-		currentLot = this;
-		let checkedBoxes = document.querySelectorAll('input:checked');
-		Array.from(checkedBoxes).forEach(function (input) {
-			input.parentElement.parentElement.removeChild(input.parentElement);
-		});
-		divBuildMenu.style.display = "flex";
+		if (this.buildingText === null && this.buildingImg === null && this.adjective === null) {
+			currentLot = this;
+			let checkedBoxes = document.querySelectorAll('input:checked');
+			Array.from(checkedBoxes).forEach(function (input) {
+				input.parentElement.parentElement.removeChild(input.parentElement);
+			});
+			divBuildMenu.style.display = "flex";
+		}
 	}
 }
 

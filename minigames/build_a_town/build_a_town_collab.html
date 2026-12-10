@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<head>
+	<style>
+body {
+	margin: 0;
+	user-select: none;
+	background: gray;
+}
+img {
+	height: 10vh;
+}
+#city {
+	display: grid;
+	grid-template-rows: repeat(3, 30vh);
+	grid-template-columns: repeat(4, 25vw);
+}
+#buildMenu {
+	display: none;
+	background: black;
+	width: 80vw;
+	height: 80vh;
+	position: absolute;
+	top: 10vh;
+	left: 10vw;
+}
+label {
+	display: inline-flex;
+	align-items: center;
+}
+#adjectives {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 30%;
+	color: white;
+	font-size: 4vh;
+}
+.translation {
+	margin-left: 10px;
+	font-size: 70%;
+	color: gray;
+}
+#buildings {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;
+	gap: 3vh;
+	background: purple;
+	width: 70%;
+}
+#builder {
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	background: black;
+	width: 80vw;
+	height: 80vh;
+	position: absolute;
+	top: 10vh;
+	left: 10vw;
+	font-size: 4vh;
+	color: white;
+}
+#inputBuilder {
+	font-size: 5vh;
+}
+#ok {
+	font-size: 5vh;
+}
+#station {
+	position: absolute;
+	bottom: 0px;
+	left: 50%;
+	transform: translate(-50%, 0%);
+	width: 25vw;
+	object-fit: contain;
+}
+	</style>
+</head>
+<body>
+	<div id="city"></div>
+	<div id="buildMenu">
+		<div id="adjectives">
+			<div>
+				<input id="big" type="radio" name="adjective" value="big"/>
+				<label for="big">big<span class="translation">大きい</span></label>
+			</div>
+			<div>
+				<input id="small" type="radio" name="adjective" value="small"/>
+				<label for="small">small<span class="translation">小さい</span></label>
+			</div>
+			<div>
+				<input id="new" type="radio" name="adjective" value="new"/>
+				<label for="new">new<span class="translation">新しい</span></label>
+			</div>
+			<div>
+				<input id="old" type="radio" name="adjective" value="old"/>
+				<label for="old">old<span class="translation">古い</span></label>
+			</div>
+			<div>
+				<input id="beautiful" type="radio" name="adjective" value="beautiful"/>
+				<label for="beautiful">beautiful<span class="translation">美しい</span></label>
+			</div>
+			<div>
+				<input id="famous" type="radio" name="adjective" value="famous"/>
+				<label for="famous">famous<span class="translation">有名な</span></label>
+			</div>
+			<div>
+				<input id="exciting" type="radio" name="adjective" value="exciting"/>
+				<label for="exciting">exciting<span class="translation">わくわくする</span></label>
+			</div>
+			<div>
+				<input id="fantastic" type="radio" name="adjective" value="fantastic"/>
+				<label for="fantastic">fantastic<span class="translation">すばらしい</span></label>
+			</div>
+			<div>
+				<input id="cool" type="radio" name="adjective" value="cool"/>
+				<label for="cool">cool<span class="translation">かっこいい</span></label>
+			</div>
+			<div>
+				<input id="cheap" type="radio" name="adjective" value="cheap"/>
+				<label for="cheap">cheap<span class="translation">安い</span></label>
+			</div>
+			<div>
+				<input id="expensive" type="radio" name="adjective" value="expensive"/>
+				<label for="expensive">expensive<span class="translation">高級</span></label>
+			</div>
+			<div>
+				<input id="fun" type="radio" name="adjective" value="fun"/>
+				<label for="fun">fun<span class="translation">楽しい</span></label>
+			</div>
+			<div>
+				<input id="dangerous" type="radio" name="adjective" value="dangerous"/>
+				<label for="dangerous">dangerous<span class="translation">危険な</span></label>
+			</div>
+		</div>
+		<div id="buildings"></div>
+	</div>
+	<div id="builder">
+		<label for="inputBuilder">Builder's Name:</label>
+		<input type="text"  id="inputBuilder" name="builder" size="10" maxlength="10" placeholder="Bob"/>
+		<button id="ok">OK</button>
+	</div>
+	<img id="station" src="./station.png"/>
+</body>
+<script type="module" src="build_a_town_collab_main.js"></script>
+</html>
