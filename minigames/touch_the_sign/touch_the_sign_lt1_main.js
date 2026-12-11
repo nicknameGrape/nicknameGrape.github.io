@@ -1,9 +1,9 @@
 "use strict"
 
-import fitText from "../js_modules/fitText.mjs"
-import fitTextArray from "../js_modules/fitTextMontage.mjs"
-import HatDraw from "../js_modules/HatDraw.mjs"
-import Loader from "../js_modules/Loader.mjs"
+import fitText from "/js_modules/fitText.mjs"
+import fitTextArray from "/js_modules/fitTextMontage.mjs"
+import HatDraw from "/js_modules/HatDraw.mjs"
+import Loader from "/js_modules/Loader.mjs"
 import SIGNS from "./signs_lets_try_1.js"
 
 function start() {

@@ -16,7 +16,7 @@
 		<style>
 @font-face {
     font-family: 'MEXT';
-    src: url('../../fonts/mext.otf') format("opentype");
+    src: url('/fonts/mext.otf') format("opentype");
 }
 body {
 	display: grid;
@@ -159,10 +159,10 @@ body {
 		</div>
 	</body>
 	<script type="module">
-import pd from "../../image_library/pd_eastman/pd_eastman.json" with { type: 'json' };
-import HatDraw from "../js_modules/HatDraw.mjs";
-import Loader from "../js_modules/Loader.mjs";
-import shuffle from "../js_modules/shuffle.mjs";
+import pd from "/image_library/pd_eastman/pd_eastman.json" with { type: 'json' };
+import HatDraw from "/js_modules/HatDraw.mjs";
+import Loader from "/js_modules/Loader.mjs";
+import shuffle from "/js_modules/shuffle.mjs";
 console.log(pd);
 
 class Ondoku {
@@ -262,7 +262,7 @@ function setup() {
 }
 
 
-const PATH_TO_IMAGES = "../../image_library/pd_eastman/";
+const PATH_TO_IMAGES = "/image_library/pd_eastman/";
 const LOADER = new Loader(PATH_TO_IMAGES)
 const HD = new HatDraw(pd);
 let hd = HD;

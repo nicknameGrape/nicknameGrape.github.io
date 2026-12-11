@@ -1,4 +1,4 @@
-import shuffle from "../js_modules/shuffle.mjs";
+import shuffle from "/js_modules/shuffle.mjs";
 
 var canvas = document.getElementById('myCanvas');
 var ctx = canvas.getContext('2d');

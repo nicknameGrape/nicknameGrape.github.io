@@ -4,7 +4,7 @@ requirejs.config({
 baseUrl: '../js',
 paths: {
 	build_a_town: '../build_a_town',
-	imageLibrary: '../image_library'
+	imageLibrary: '/image_library'
 }
 });
 

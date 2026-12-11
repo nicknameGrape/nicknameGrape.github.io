@@ -1,5 +1,4 @@
 import image_library from "/image_library/image_library.mjs"
-//import HatDraw from "../js_modules/HatDraw.mjs"
 import HatDraw from "/js_modules/HatDraw.mjs"
 class Choice {
 	constructor(ilo) {

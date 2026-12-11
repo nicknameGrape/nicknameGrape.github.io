@@ -1,10 +1,10 @@
 "use strict"
 
-import fitImage from "../js_modules/fitImage.mjs"
-import fitText from "../js_modules/fitText.mjs"
-import fitTextArray from "../js_modules/fitTextMontage.mjs"
-import HatDraw from "../js_modules/HatDraw.mjs"
-import Loader from "../js_modules/Loader.mjs"
+import fitImage from "/js_modules/fitImage.mjs"
+import fitText from "/js_modules/fitText.mjs"
+import fitTextArray from "/js_modules/fitTextMontage.mjs"
+import HatDraw from "/js_modules/HatDraw.mjs"
+import Loader from "/js_modules/Loader.mjs"
 import SIGNS from "./signs.js"
 
 const hdSigns = new HatDraw(SIGNS);

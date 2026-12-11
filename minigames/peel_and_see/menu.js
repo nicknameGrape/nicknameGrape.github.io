@@ -1,5 +1,5 @@
-import fitText from "../js_modules/fitText.mjs"
-import fitImage from "../js_modules/fitImage.mjs"
+import fitText from "/js_modules/fitText.mjs"
+import fitImage from "/js_modules/fitImage.mjs"
 
 var view = {};
 

@@ -1,9 +1,9 @@
 "use strict"
 
-import fitText from "../js_modules/fitText.mjs"
-import fitImage from "../js_modules/fitImage.mjs"
-import Loader from "../js_modules/Loader.mjs"
-import HatDraw from "../js_modules/HatDraw.mjs"
+import fitText from "/js_modules/fitText.mjs"
+import fitImage from "/js_modules/fitImage.mjs"
+import Loader from "/js_modules/Loader.mjs"
+import HatDraw from "/js_modules/HatDraw.mjs"
 import CHARACTERS from "/image_library/characters/popular.mjs"
 
 function keypressHandlerEnter(ev) {

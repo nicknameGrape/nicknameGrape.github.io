@@ -52,7 +52,7 @@ define(function (require) {
 
 		sets.forEach(function (e) {
 			e.forEach(function (f) {
-				f["img"] = game.loader.newImageAsset("../image_library/images/" + f.src);
+				f["img"] = game.loader.newImageAsset("/image_library/images/" + f.src);
 			});
 		});
 

@@ -1,9 +1,9 @@
 "use strict"
 
-import fitText from "../js_modules/fitText.mjs"
-import fitImage from "../js_modules/fitImage.mjs"
-import Loader from "../js_modules/Loader.mjs"
-import fitTextArray from "../js_modules/fitTextMontage.mjs"
+import fitText from "/js_modules/fitText.mjs"
+import fitImage from "/js_modules/fitImage.mjs"
+import Loader from "/js_modules/Loader.mjs"
+import fitTextArray from "/js_modules/fitTextMontage.mjs"
 //require(["fitText", "fitImage", "Loader", "mousetrap.min", "fitTextArray", "HatDraw"], function (fitText, fitImage, Loader, Mousetrap, fitTextArray, HatDraw) {
 function touchstartHandler(e) {
 	e.preventDefault();

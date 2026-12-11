@@ -10,7 +10,6 @@ game.canvas.height = 450;
 game.context = game.canvas.getContext("2d");
 game.context.fillStyle = "yellow";
 
-//game.loader = new Loader("../image_library/images/");
 game.loader = new Loader();
 var canvas = game.canvas;
 var context = game.context;

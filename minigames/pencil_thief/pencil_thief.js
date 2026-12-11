@@ -6,10 +6,10 @@ game.canvas.width = 800;
 game.canvas.height = 450;
 game.context = game.canvas.getContext("2d");
 
-import Loader from "../js_modules/Loader.mjs"
-import HatDraw from "../js_modules/HatDraw.mjs"
-import fitImage from "../js_modules/fitImage.mjs"
-import fitText from "../js_modules/fitText.mjs"
+import Loader from "/js_modules/Loader.mjs"
+import HatDraw from "/js_modules/HatDraw.mjs"
+import fitImage from "/js_modules/fitImage.mjs"
+import fitText from "/js_modules/fitText.mjs"
 
 //mousetrap.min
 var desk;

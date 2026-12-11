@@ -1,5 +1,5 @@
 import Split_Screen from "../2p_split_screen.mjs";
-import HatDraw from "../../js_modules/HatDraw.mjs";
+import HatDraw from "/js_modules/HatDraw.mjs";
 import ThirdPerson from "./mike_likes_bikes.mjs";
 import presentProgressiveGenerator from "./present_progressive.mjs";
 import NAMES from "./names.mjs";
