@@ -230,11 +230,11 @@ window.addEventListener("keydown", function (ev) {
 			size = 10;
 			setup();
 			break;
-		case "-":
+		case "q":
 			size = 11;
 			setup();
 			break;
-		case "^":
+		case "w":
 			size = 12;
 			setup();
 			break;

@@ -22,33 +22,25 @@ body {margin: 0; touch-action: none;}
 .letter {font-size: 7vh; height: 14vh;}
 #subjectButtons {display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2vh;}
 .subjectButton > img {width: 30vh; height: 30vh; object-fit: contain;}
-#monthButtons {display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 2vh; width: 50vw;}
-.monthButton > img {width: 20vh; height: 20vh; object-fit: contain;}
-#dateButtons {display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(5, 1fr); width: 50vw;}
-.dateButton {display: flex; align-items: center; justify-content: center; width: 7vw; height: 7vw; font-size: 4vh;}
-input {display: none;}
-input:checked + label > img {background: lime;}
-input:checked + label {background: lime;}
-input[name="can"] + label {border: thick solid gray; font-size: 10vh; opacity: 50%;}
-input[name="can"]:checked + label {border: thick solid black; font-size: 10vh; opacity: 100%;}
+#monthButtons {display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); width: 45vw;}
+.monthButton > img {width: 20vh; height: 20vh; object-fit: contain; padding: 10px;}
+#dateButtons {display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(5, 1fr); width: 55vw;}
+.dateButton {display: flex; align-items: center; justify-content: center; width: 7vw; height: 7vw; font-size: 5vh;}
+input[type="radio"] {display: none;}
+input[type="radio"]:checked + label > img {background: lime;}
+input[type="radio"]:checked + label {background: lime;}
+input[type="text"] {
+	field-sizing: content;
+	font-size: inherit;
+}
+#selectGender {
+	field-sizing: content;
+	font-size: inherit;
+}
 #yes + label {background: lime;}
 #no + label {background: red;}
 #imgCanYou {height: 50vh;}
-#thisIsWrapper {display: flex; align-items: center;}
-#thisIsCharacterChoices {display: grid; grid-template-columns: repeat(5, 20vw); grid-template-rows: repeat(2, 40vh);}
-.character {display: flex; flex-direction: column; align-items: center; justify-content: space-around;}
-.character img {height: 60%; object-fit: contain;}
-.character span {display: flex; font-size: 4vh;}
-#thisIsCharacterChoice {display: none; flex-direction: column; align-items: center; justify-content: space-around; width: 50vw; height: 80vh; flex-shrink: 0;}
-#thisIsCharacterChoice img {height: 40vh; max-width: 50vw; object-fit: contain;}
-#thisIsCharacterChoice span {font-size: 8vh;}
-#thisIsPersonalityChoices {display: none; grid-template-columns: repeat(5, calc(50vw / 5)); grid-template-rows: repeat(2, 40vh);}
-.personality {display: flex; flex-direction: column; align-items: center; width: 100%;}
-.personality img {width: 100%; max-height: 50%; object-fit: contain;}
-.personality span {display: flex; font-size: 4vh;}
-#thisIsPersonalityChoice {display: flex; flex-direction: column; align-items: center; justify-content: space-around; width: 50vw; height: 80vh;}
-#thisIsPersonalityChoice img {height: 40vh; object-fit: contain;}
-#thisIsPersonalityChoice span {font-size: 8vh;}
+#thisIsWrapper {display: grid; font-size: 32pt;}
 #myTownMap {display: grid; grid-template-columns: repeat(4, calc(25vw - 15px)); grid-template-rows: repeat(4, calc(20vh - 15px)); gap: 20px; background: gray;}
 .mapTile {display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; width: 100%; background: green;}
 .mapTile img {height: calc(100% - (1.5 * 3vh)); object-fit: contain;}
@@ -73,7 +65,7 @@ input[name="can"]:checked + label {border: thick solid black; font-size: 10vh; o
 		<button class="menuButton" value="subject">What subject do you like?</button>
 		<button class="menuButton" value="birthday">When is your birthday?</button>
 		<button class="menuButton" value="can_you" id="menuButtonCan">Can you do it?</button>
-		<button class="menuButton" value="this_is" id="menuButtonCan">Who is this?</button>
+		<button class="menuButton" value="this_is" id="menuButtonThisIs">Who is this?</button>
 		<button class="menuButton" value="my_town">What do you have in your town?</button>
 		<button class="menuButton" value="order_food">What would you like?</button>
 		<button class="menuButton" value="go_japan">Where do you want to go in Japan?</button>
@@ -137,11 +129,15 @@ input[name="can"]:checked + label {border: thick solid black; font-size: 10vh; o
 </div>
 <div id="this_is" class="view" style="display: none;">
 	<div id="thisIsTitle" class="title">Who is this?</div>
-	<div id="thisIsWrapper">
-		<div id="thisIsCharacterChoices" ></div>
-		<div id="thisIsCharacterChoice" ></div>
-		<div id="thisIsPersonalityChoices" ></div>
-		<div id="thisIsPersonalityChoice" ></div>
+	<div id="thisIsWrapper" style="width: 80vw; align-self: center; margin-top: 20px; gap: 20px;">
+		<div>This is&nbsp;<input type="text" id="this_is_name" placeholder="(name)" style="font-size: inherit;"/>.</div>
+		<div>
+			<select id="selectGender" name="gender">
+				<option value="(He/She)">(He/She)</option>
+				<option value="He">He</option>
+				<option value="She">She</option>
+			</select> can&nbsp;<input type="text" placeholder="(do what)"/>.</div>
+		<div><span id="genderCopy">(He/She)</span> is&nbsp;<input type="text" placeholder="(personality)"/>.</div>
 	</div>
 </div>
 <div id="my_town" class="view" style="display: none;">
@@ -165,7 +161,6 @@ input[name="can"]:checked + label {border: thick solid black; font-size: 10vh; o
 	<script type="module">
 import Loader from "../js_modules/Loader.mjs"
 import images from "../image_library/image_library.mjs"
-import popular from "../image_library/characters/popular.mjs"
 import can_do from "./images_can/can_do.mjs"
 import HatDraw from "../js_modules/HatDraw.mjs"
 
@@ -194,17 +189,6 @@ const SUBJECTS = ["Japanese", "math", "art", "English", "social studies", "P.E."
 const divSubjectButtons = document.getElementById("subjectButtons");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DATES = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th", "14th", "15th", "16th", "17th", "18th", "19th", "20th", "21st", "22nd", "23rd", "24th", "25th", "26th", "27th", "28th", "29th", "30th", "31st"];
-const PERSONALITY = [
-	{"src": "images_personality/personality_01_active.png", "text": "active"},
-	{"src": "images_personality/personality_02_brave.png", "text": "brave"},
-	{"src": "images_personality/personality_03_friendly.png", "text": "friendly"},
-	{"src": "images_personality/personality_04_funny.png", "text": "funny"},
-	{"src": "images_personality/personality_05_kind.png", "text": "kind"},
-	{"src": "images_personality/personality_06_shy.png", "text": "shy"},
-	{"src": "images_personality/personality_07_smart.png", "text": "smart"},
-	{"src": "images_personality/personality_08_strong.png", "text": "strong"},
-	{"src": "", "text": "その他"}
-];
 const divMonthButtons = document.getElementById("monthButtons");
 const divDateButtons = document.getElementById("dateButtons");
 let birthMonth = "";
@@ -270,45 +254,6 @@ DATES.forEach(function (text) {
 	div.appendChild(input);
 	div.appendChild(label);
 	divDateButtons.appendChild(div);
-});
-const hdCharacters = new HatDraw(popular);
-for (let i=0; i<10; i++) {
-	let button = document.createElement("button");
-	let img = document.createElement("img");
-	let text = document.createElement("span");
-	let item = hdCharacters.drawOne();
-	img.src = "../image_library/characters/popular/"+item.src;
-	text.innerHTML = item.name;
-	button.classList.add("character");
-	button.value = item.name;
-	button.appendChild(img);
-	button.appendChild(text);
-	button.onclick = function (ev) {
-		document.getElementById("thisIsCharacterChoice").appendChild(this.children[0]);
-		document.getElementById("thisIsCharacterChoice").appendChild(this.children[0]);
-		document.getElementById("thisIsCharacterChoices").style.display = "none";
-		document.getElementById("thisIsCharacterChoice").style.display = "flex";
-		document.getElementById("thisIsPersonalityChoices").style.display = "grid";
-	};
-	document.getElementById("thisIsCharacterChoices").appendChild(button);
-}
-PERSONALITY.forEach(function (obj) {
-	let button = document.createElement("button");
-	let img = document.createElement("img");
-	let text = document.createElement("span");
-	img.src = obj.src;
-	text.innerHTML = obj.text;
-	button.classList.add("personality");
-	button.value = obj.text;
-	button.appendChild(img);
-	button.appendChild(text);
-	button.onclick = function (ev) {
-		document.getElementById("thisIsPersonalityChoice").appendChild(this.children[0]);
-		document.getElementById("thisIsPersonalityChoice").appendChild(this.children[0]);
-		document.getElementById("thisIsPersonalityChoices").style.display = "none";
-		document.getElementById("thisIsPersonalityChoice").style.display = "flex";
-	};
-	document.getElementById("thisIsPersonalityChoices").appendChild(button);
 });
 const hdFoods = new HatDraw(images.filter(function (obj) {
 	return obj.tags.includes("food") || obj.tags.includes("drink")
@@ -396,6 +341,12 @@ window.addEventListener("keydown", function (ev) {
 document.getElementById("goJapanMap").addEventListener("pointerdown", function (ev) {
 	document.getElementById("goJapanPin").style.left = ev.clientX + "px";
 	document.getElementById("goJapanPin").style.top = ev.clientY + "px";
+});
+document.getElementById("menuButtonThisIs").addEventListener("click", function () {
+	document.getElementById("this_is_name").focus();
+});
+document.getElementById("selectGender").addEventListener("change", function (ev) {
+	document.getElementById("genderCopy").innerHTML = this.value;
 });
 	</script>
 </html>

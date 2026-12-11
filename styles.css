@@ -87,6 +87,10 @@ figcaption {
 	font-size: larger;
 }
 details {
+	padding: 5px;
+}
+details[open] > summary{
+	margin-bottom: 5px;
 }
 .material {
 	display: grid;
