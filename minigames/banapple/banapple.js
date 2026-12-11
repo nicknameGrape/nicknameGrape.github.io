@@ -1,4 +1,3 @@
-//require(["banapple/parts", "fitImage", "Loader", "fitMontage", "state-machine3", "fitText"], function (parts, fitImage, Loader, fitMontage, Statemachine, fitText) {
 import fitImage from "/js_modules/fitImage.mjs";
 import Loader from "/js_modules/Loader.mjs";
 import PARTS from "./parts.mjs";
