@@ -171,10 +171,10 @@ body {
 		</div>
 	</body>
 	<script type="module">
-import IMAGE_LIBRARY from "../image_library/image_library.mjs"
-import Loader from "../js_modules/Loader.mjs"
-import HatDraw from "../js_modules/HatDraw.mjs"
-import fitImage from "../js_modules/fitImage.mjs"
+import IMAGE_LIBRARY from "/image_library/image_library.mjs"
+import Loader from "/js_modules/Loader.mjs"
+import HatDraw from "/js_modules/HatDraw.mjs"
+import fitImage from "/js_modules/fitImage.mjs"
 const PRESENTS = [
 	"img_gifts/0080_monkey_01.png",
 	"img_gifts/0083_horse_01.png",
@@ -411,7 +411,7 @@ const NAMES = [
 const PLACES_BLACKLIST = ["space"];
 const BUILDINGS = IMAGE_LIBRARY.filter(o => o.tags.includes("building") || o.tags.includes("place") && !PLACES_BLACKLIST.includes(o.text))
 console.log(BUILDINGS.map(o => o.text));
-const LOADER = new Loader("../image_library/images/");
+const LOADER = new Loader("/image_library/images/");
 console.log(IMAGE_LIBRARY.find((o) => o.text === "house"));
 const IMG_HOUSE = LOADER.newImageAsset(IMAGE_LIBRARY.find(o => o.text === "house").src, setup);
 

@@ -1,8 +1,8 @@
 "use strict"
 
-import fitImage from "../js_modules/fitImage.mjs";
-import fitText from "../js_modules/fitText.mjs";
-import il from "../image_library/image_library.mjs";
+import fitImage from "/js_modules/fitImage.mjs";
+import fitText from "/js_modules/fitText.mjs";
+import il from "/image_library/image_library.mjs";
 
 
 	function drawCount() {
@@ -92,7 +92,7 @@ import il from "../image_library/image_library.mjs";
 	//var UPPER_BOUND = 1000;
 	var UPPER_BOUND = 990;
 	var LOWER_BOUND = 100;
-	var PATH_TO_IMAGES = "../image_library/images/";
+	var PATH_TO_IMAGES = "/image_library/images/";
 
 	var canvas = document.getElementById("myCanvas");
 	canvas.width = window.innerWidth;

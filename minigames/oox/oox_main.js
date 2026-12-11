@@ -1,8 +1,6 @@
-//import image_library from "../image_library/image_library.mjs"
 import image_library from "/image_library/image_library.mjs"
 //import HatDraw from "../js_modules/HatDraw.mjs"
-import HatDraw from "/minigames/js_modules/HatDraw.mjs"
-//console.log(image_library);
+import HatDraw from "/js_modules/HatDraw.mjs"
 class Choice {
 	constructor(ilo) {
 		this.liked = null;
@@ -126,7 +124,6 @@ function setup() {
 	divChoices.style.display = "grid";
 	divSentences.style.display = "none";
 }
-//const PATH2IMAGES = "/image_library/images/";
 const PATH2IMAGES = "/image_library/images/";
 //const N = 20;
 const N = 16;

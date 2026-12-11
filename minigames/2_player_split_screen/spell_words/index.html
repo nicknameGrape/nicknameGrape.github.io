@@ -111,10 +111,10 @@
 </div>
 </body>
 <script type="module">
-	import IMAGE_LIBRARY from "https://nicknamegrape.github.io/image_library/image_library.mjs";
+	import IMAGE_LIBRARY from "/image_library/image_library.mjs";
 	import Split_Screen from "../2p_split_screen.mjs";
-	import HatDraw from "https://nicknamegrape.github.io/js_modules/HatDraw.mjs";
-	import Loader from "https://nicknamegrape.github.io/js_modules/Loader.mjs";
+	import HatDraw from "/js_modules/HatDraw.mjs";
+	import Loader from "/js_modules/Loader.mjs";
 	const GAME = new Split_Screen(document.getElementById("p1"), document.getElementById("p2"));
 	const hdWords = new HatDraw(IMAGE_LIBRARY.filter(
 		ilo =>
@@ -123,7 +123,7 @@
 			ilo.text.length <= 6
 	));
 	console.log(hdWords);
-	const loader = new Loader("https://nicknamegrape.github.io/image_library/images/");
+	const loader = new Loader("/image_library/images/");
 	const inputSpeller = document.getElementById("inputSpeller");
 	const mirror = document.getElementById("mirror");
 	let isInputAllowed = true;

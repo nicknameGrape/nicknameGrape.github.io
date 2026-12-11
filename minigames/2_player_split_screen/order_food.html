@@ -205,16 +205,16 @@ button {
 		</div>
 	</body>
 	<script type="module">
-import IMAGE_LIBRARY from "../image_library/image_library.mjs"
-import Loader from "../js_modules/Loader.mjs"
-import HatDraw from "../js_modules/HatDraw.mjs"
-import fitImage from "../js_modules/fitImage.mjs"
+import IMAGE_LIBRARY from "/image_library/image_library.mjs"
+import Loader from "/js_modules/Loader.mjs"
+import HatDraw from "/js_modules/HatDraw.mjs"
+import fitImage from "/js_modules/fitImage.mjs"
 
 const BLACKLIST = ["vinegar"];
 const FOODS = IMAGE_LIBRARY.filter(o => o.tags.includes("food") && !BLACKLIST.includes(o.text))
 const DRINKS = IMAGE_LIBRARY.filter(o => o.tags.includes("drink") && !BLACKLIST.includes(o.text))
 //const DESSERTS = IMAGE_LIBRARY.filter(o => o.tags.includes("dessert") && !BLACKLIST.includes(o.text))
-const LOADER = new Loader("../image_library/images/");
+const LOADER = new Loader("/image_library/images/");
 const HATDRAW_FOODS = new HatDraw(FOODS);
 const HATDRAW_DRINKS = new HatDraw(DRINKS);
 
@@ -244,7 +244,7 @@ class Item {
 		label.appendChild(labelText);
 		document.getElementById("touchMenu").appendChild(button);
 		document.getElementById("touchMenu").appendChild(label);
-		img.src = "../image_library/images/" + ilo.src;
+		img.src = "/image_library/images/" + ilo.src;
 		spanMenu.classList.add("menuItem");
 		spanMenu.appendChild(img.cloneNode(true));
 		spanMenu.appendChild(labelText.cloneNode(true));

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 	<head>
+		<meta charset="utf8"/>
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5MPB2T6KH"></script>
 		<script>
@@ -102,9 +103,8 @@ body {
 .speaker {
 	display: flex;
 	align-items: center;
-	justify-content: end;
+	justify-content: center;
 	height: 100%;
-	width: 1.2em;
 	aspect-ratio: 1/1;
 	font-size: inherit;
 	color: gray;
@@ -238,18 +238,18 @@ kbd {
 		</div>
 		<div id="seeWordChoosePicture">
 			<div id="word">
-				<button class="speaker" style="transform: scale(-1,1);">🕨</button>
+				<button class="speaker" style="transform: scale(-1,1);">&#128264;</button>
 				<div id="seeWord" translate="no"></div>
-				<button class="speaker">🕨</button>
+				<button class="speaker">&#128264;</button>
 			</div>
 			<div id="pictures"></div>
 		</div>
 		<div id="seePictureChooseWord">
 			<div id="wrapper">
 				<div id="picture">
-					<button class="speaker" style="transform: scale(-1,1);">🕨</button>
+					<button class="speaker" style="transform: scale(-1,1);">&#128264;</button>
 					<img id="seePicture"/>
-					<button class="speaker">🕨</button>
+					<button class="speaker">&#128264;</button>
 				</div>
 				<div id="words"></div>
 			</div>
@@ -259,10 +259,10 @@ kbd {
 		</div>
 	</body>
 	<script type="module">
-import il from "../image_library/image_library.mjs";
-import HatDraw from "../js_modules/HatDraw.mjs";
-import shuffle from "../js_modules/shuffle.mjs";
-import Loader from "../js_modules/Loader.mjs";
+import il from "/image_library/image_library.mjs";
+import HatDraw from "/js_modules/HatDraw.mjs";
+import shuffle from "/js_modules/shuffle.mjs";
+import Loader from "/js_modules/Loader.mjs";
 
 class QuizWord2Picture {
 	constructor() {
@@ -274,7 +274,6 @@ class QuizWord2Picture {
 		choices.push(hd.drawOne());
 		shuffle(choices);
 		this.loader = new Loader("/image_library/images/");
-		//this.loader = new Loader("https://nicknamegrape.github.io/image_library/images/");
 		this.word = answer.text;
 		this.image = this.loader.newImageAsset(answer.src, this.onload.bind(this));
 		this.buttons = choices.map(function (ilo, index) {
@@ -325,8 +324,7 @@ class QuizPicture2Word {
 		choices.push(hd.drawOne());
 		choices.push(hd.drawOne());
 		shuffle(choices);
-		//this.loader = new Loader("/image_library/images/");
-		this.loader = new Loader("https://nicknamegrape.github.io/image_library/images/");
+		this.loader = new Loader("/image_library/images/");
 		this.word = answer.text;
 		this.image = this.loader.newImageAsset(answer.src, this.onload.bind(this));
 		this.image.id="seePicture";
@@ -403,7 +401,7 @@ function checkGuessPicture() {
 			let img = document.createElement("img");
 			let text = document.createElement("span");
 			let speaker = document.createElement("span");
-			speaker.innerHTML = "🕨";
+			speaker.innerHTML = "&#128264;";
 			speaker.classList.add("speaker");
 			button.value = quiz.word;
 			button.classList.add("missed");
@@ -437,16 +435,16 @@ function speak(text, element) {
 	//cancel current speech
 	synth.cancel();
 	//change all speaker symbols in document to "off"
-	Array.from(document.getElementsByClassName("speaker")).forEach(el => el.innerHTML = "🕨");
+	Array.from(document.getElementsByClassName("speaker")).forEach(el => el.innerHTML = "&#128264;");
 	const utterThis = new SpeechSynthesisUtterance(text);
 	utterThis.voice = hdVoices.drawOne();
 	utterThis.addEventListener("end", function () {
-			Array.from(element.getElementsByClassName("speaker")).forEach(el => el.innerHTML = "🕨");
+			Array.from(element.getElementsByClassName("speaker")).forEach(el => el.innerHTML = "&#128264;");
 	});
 	//utterThis.lang = "en-US";
 	synth.speak(utterThis);
 	//turn speaker symbols in clicked element to "on"
-	Array.from(element.getElementsByClassName("speaker")).forEach(el => el.innerHTML = "🕪");
+	Array.from(element.getElementsByClassName("speaker")).forEach(el => el.innerHTML = "&#128266;");
 }
 
 function createHdVoices() {

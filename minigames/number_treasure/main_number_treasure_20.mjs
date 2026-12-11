@@ -1,7 +1,7 @@
 "use strict"
 
-import il from "../image_library/image_library.mjs"
-import HatDraw from "../js_modules/HatDraw.mjs"
+import il from "/image_library/image_library.mjs"
+import HatDraw from "/js_modules/HatDraw.mjs"
 
 function handler(ev) {
 	console.log(ev.target.innerHTML, treasureIndices);
@@ -18,7 +18,7 @@ function handler(ev) {
 	}
 }
 
-var PATH2IMAGES = "../image_library/images/";
+var PATH2IMAGES = "/image_library/images/";
 var CATEGORIES = [
 	{"tag": "fruit", "english": "Ready?"},
 	//{"tag": "animal", "english": "Ready?"},
@@ -35,7 +35,7 @@ var CATEGORIES = [
 	//{"tag": "round", "english": "Ready?"},
 ];
 const imgTreasure = document.createElement("img");
-imgTreasure.src = "../image_library/images/treasure_zf19w0so.png";
+imgTreasure.src = "/image_library/images/treasure_zf19w0so.png";
 const treasureIndices = [...Array(20).keys()].map(n => n+1);
 while (treasureIndices.length > 3) {
 	treasureIndices.splice(Math.floor(Math.random()*treasureIndices.length), 1);

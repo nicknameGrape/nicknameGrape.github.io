@@ -92,12 +92,12 @@
 </body>
 <script type="module">
 	import Split_Screen from "../2p_split_screen.mjs";
-	import HatDraw from "../../js_modules/HatDraw.mjs";
-	import Loader from "../../js_modules/Loader.mjs";
-	import image_library from "../../image_library/image_library.mjs";
+	import HatDraw from "/js_modules/HatDraw.mjs";
+	import Loader from "/js_modules/Loader.mjs";
+	import image_library from "/image_library/image_library.mjs";
 	class Place {
 		constructor(stringName, sourceScene, canOn) {
-			let loaderImageLibrary = new Loader("../../image_library/images/");
+			let loaderImageLibrary = new Loader("/image_library/images/");
 			let loaderScene = new Loader("scenes/");
 			let ilo = image_library.find(o => o.text === stringName);
 			let icon = loaderImageLibrary.newImageAsset(ilo.src);

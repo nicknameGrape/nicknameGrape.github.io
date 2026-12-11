@@ -160,10 +160,10 @@ input[type="text"] {
 </div>
 	</body>
 	<script type="module">
-import Loader from "../js_modules/Loader.mjs"
-import images from "../image_library/image_library.mjs"
+import Loader from "/js_modules/Loader.mjs"
+import images from "/image_library/image_library.mjs"
 import can_do from "./images_can/can_do.mjs"
-import HatDraw from "../js_modules/HatDraw.mjs"
+import HatDraw from "/js_modules/HatDraw.mjs"
 
 function backToMenu(ev) {
 	document.getElementById("back").style.visibility = "hidden";
@@ -182,7 +182,7 @@ function backspaceButtonClickHandler(ev) {
 	let name = viewSpellNameTitle.value;
 	viewSpellNameTitle.value = name.slice(0, name.length-1);
 }
-const PATH_TO_IMAGES = "../image_library/images/";
+const PATH_TO_IMAGES = "/image_library/images/";
 const viewMenu = document.getElementById("menu");
 const viewSpellName = document.getElementById("spellName");
 const viewSpellNameTitle = document.getElementById("spellNameTitle");
@@ -265,7 +265,7 @@ for (let i=0; i<12; i++) {
 	let text = document.createElement("span");
 	let item = hdFoods.drawOne();
 	let price = "￥"+(Math.floor(Math.random()*9+1)*100+Math.floor(Math.random()*9+1)*10).toString();
-	img.src = "../image_library/images/"+item.src;
+	img.src = "/image_library/images/"+item.src;
 	text.innerHTML = item.text;
 	button.classList.add("orderFoodItem");
 	button.value = price;
@@ -293,7 +293,7 @@ for (let i=0; i<16; i++) {
 	radio.data = item;
 	radio.id = "mapTile"+item.text;
 	label.htmlFor = "mapTile"+item.text;
-	img.src = "../image_library/images/"+item.src;
+	img.src = "/image_library/images/"+item.src;
 	text.innerHTML = item.text;
 	label.appendChild(img)
 	label.appendChild(text)

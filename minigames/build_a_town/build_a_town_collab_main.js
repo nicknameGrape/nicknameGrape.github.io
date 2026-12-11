@@ -1,7 +1,7 @@
-import Loader from "https://nicknamegrape.github.io/js_modules/Loader.mjs";
-import fitImage from "https://nicknamegrape.github.io/js_modules/fitImage.mjs";
-import fitText from "https://nicknamegrape.github.io/js_modules/fitText.mjs";
-import IMAGE_LIBRARY from "https://nicknamegrape.github.io/image_library/image_library.mjs"
+import Loader from "/js_modules/Loader.mjs";
+import fitImage from "/js_modules/fitImage.mjs";
+import fitText from "/js_modules/fitText.mjs";
+import IMAGE_LIBRARY from "/image_library/image_library.mjs"
 class Lot {
 	constructor() {
 		this.canvas = document.createElement("canvas");
@@ -87,7 +87,7 @@ function updateLot(ev) {
 	}
 }
 
-let loader = new Loader("https://nicknamegrape.github.io/image_library/images/");
+let loader = new Loader("/image_library/images/");
 let BLACKLIST = [
 	"the Taj Mahal",
 	"the Great Wall",
