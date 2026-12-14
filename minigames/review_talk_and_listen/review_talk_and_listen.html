@@ -18,7 +18,7 @@ body {margin: 0; touch-action: none;}
 .title {display: flex; align-items: center; justify-content: center; height: 20vh; font-size: 10vh; background: yellow;}
 #menuContents {display: flex; flex-direction: column; align-items: center; gap: 3vh;}
 .menuButton {font-size: 5vh;}
-#spellNameTitle {text-align: center;}
+#spellNameTitle {text-align: center; font-size: 10vh;}
 #alphabet {display: grid; grid-template-columns: repeat(7, 1fr); gap: 3%; margin: 2.5%;}
 .letter {font-size: 7vh; height: 14vh;}
 #subjectButtons {display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2vh;}
@@ -38,8 +38,10 @@ input[type="text"] {
 	field-sizing: content;
 	font-size: inherit;
 }
-#yes + label {background: lime;}
-#no + label {background: red;}
+#yes + label {background: lime; font-size: 10vh;}
+#yes:checked + label {border: 2px solid black;}
+#no + label {background: red; font-size: 10vh;}
+#no:checked + label {border: 2px solid black;}
 #imgCanYou {height: 50vh;}
 #thisIsWrapper {display: grid; font-size: 32pt;}
 #myTownMap {display: grid; grid-template-columns: repeat(4, calc(25vw - 15px)); grid-template-rows: repeat(4, calc(20vh - 15px)); gap: 20px; background: gray;}
