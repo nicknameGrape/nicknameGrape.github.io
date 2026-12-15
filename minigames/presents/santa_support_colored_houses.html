@@ -48,7 +48,7 @@ body {
 #canvasHouseClone {height: 10vw; background: gray;}
 #imgChoice {width: 20vh; height: 20vh; border: solid white; object-fit: contain;}
 #canvasWritten {width: 40vh; background: beige; border: thick double black;}
-.buttonConfirm {font-size: x-large; height: 2ex;:}
+.buttonConfirm {font-size: x-large; height: 2em;}
 .confirmPresent {}
 .confirmWriting {}
 #border {background: black;}
@@ -109,6 +109,11 @@ body {
 	box-sizing: border-box; border: thick double black;
 	background: beige;
 }
+.confirm_wrapper {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
 		</style>
 	</head>
 	<body>
@@ -122,21 +127,21 @@ body {
 				<div id="confirm">
 					<div id="wrapperHouse" class="wrapper">
 						<canvas id="canvasHouse"></canvas>
-						<div>
+						<div class="confirmWrapper">
 							<button id="acceptHouse" class="buttonConfirm confirmHouse" disabled>○ Yes</button>
 							<button id="rejectHouse" class="buttonConfirm confirmHouse" disabled>☓ No</button>
 						</div>
 					</div>
 					<div id="wrapperChoice" class="wrapper">
 						<img id="imgChoice" alt="プレセント" src="img_gifts/0349_drum_01.png"/>
-						<div>
+						<div class="confirmWrapper">
 							<button id="acceptPresent" class="buttonConfirm confirmPresent" disabled>○ Yes</button>
 							<button id="rejectPresent" class="buttonConfirm confirmPresent" disabled>☓ No</button>
 						</div>
 					</div>
 					<div id="wrapperWriting" class="wrapper">
 						<canvas id="canvasWritten"></canvas>
-						<div>
+						<div class="confirmWrapper">
 							<button id="acceptWriting" class="buttonConfirm confirmWriting" disabled>○ Yes</button>
 							<button id="rejectWriting" class="buttonConfirm confirmWriting" disabled>☓ No</button>
 						</div>
