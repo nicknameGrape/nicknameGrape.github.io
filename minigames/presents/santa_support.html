@@ -600,7 +600,10 @@ document.getElementById("acceptPresent").addEventListener("pointerdown", acceptP
 document.getElementById("rejectPresent").addEventListener("pointerdown", rejectPresentHandler);
 document.getElementById("acceptWriting").addEventListener("pointerdown", acceptWritingHandler);
 document.getElementById("rejectWriting").addEventListener("pointerdown", rejectWritingHandler);
+
+let prevPoint = null;
 canvasWriting.addEventListener("pointerdown", canvasTouchHandler);
+canvasWriting.addEventListener("pointerup", canvasTouchHandler);
 canvasWriting.addEventListener("pointermove", canvasTouchHandler);
 	</script>
 </html>
