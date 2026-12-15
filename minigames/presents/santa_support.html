@@ -523,12 +523,42 @@ function rejectWritingHandler(ev) {
 }
 
 function canvasTouchHandler(ev) {
-	let w = ev.target.width;
-	let h = ev.target.height;
+	function drawArc(x, y) {
+		console.log("drawing!!", x, y, prevPoint);
+		contextWriting.beginPath();
+		contextWriting.arc(x, y, 4, 0, 2*Math.PI);
+		//gothic stylus
+		//contextWriting.ellipse(x, y, 6, 2, -Math.PI/4, 0, 2*Math.PI);
+		contextWriting.fill();
+	}
+	let x = ev.offsetX;
+	let y = ev.offsetY;
+	contextWriting.save();
+	contextWriting.lineWidth = 8;
+	contextWriting.scale(canvasWriting.width/canvasWriting.clientWidth, canvasWriting.height/canvasWriting.clientHeight);
+	if (ev.type === "pointerdown") {
+		prevPoint = [x, y];
+		drawArc(x, y);
+	} else if (ev.type === "pointerup") {
+		prevPoint = null;
+	} else if (ev.type === "pointermove") {
+		if (prevPoint !== null) {
+			contextWriting.beginPath();
+			contextWriting.moveTo(prevPoint[0], prevPoint[1]);
+			contextWriting.lineTo(x, y);
+			contextWriting.stroke();
+			//here is code for a gothic stylus:
+			//contextWriting.moveTo(prevPoint[0]+Math.cos(-Math.PI/4)*6, prevPoint[1]+Math.sin(-Math.PI/4)*6);
+			//contextWriting.lineTo(x+Math.cos(-Math.PI/4)*6, y+Math.sin(-Math.PI/4)*6);
+			//contextWriting.lineTo(x-Math.cos(-Math.PI/4)*6, y-Math.sin(-Math.PI/4)*6);
+			//contextWriting.lineTo(prevPoint[0]-Math.cos(-Math.PI/4)*6, prevPoint[1]-Math.sin(-Math.PI/4)*6);
+			//contextWriting.fill();
+			drawArc(x, y);
+			prevPoint = [x, y];
+		}
+	}
+	contextWriting.restore();
 	//contextWriting.fillRect(ev.offsetX*w/h, ev.offsetY*h/w, 10, 10);
-	contextWriting.beginPath();
-	contextWriting.arc(ev.offsetX*w/h, ev.offsetY*h/w, 5, 0, 2*Math.PI);
-	contextWriting.fill();
 	contextWritten.drawImage(canvasWriting, 0, 0, canvasWritten.width, canvasWritten.height);
 }
 
