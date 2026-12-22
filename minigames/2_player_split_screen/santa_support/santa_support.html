@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+	<title>Santa Support</title>
+	<head>
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5MPB2T6KH"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'G-C5MPB2T6KH');
+		</script>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1" />
+		<link rel="stylesheet" href="santa_support.css">
+		<link rel="icon" href="/favicon.png">
+	</head>
+	<body>
+		<div id="p1">
+			<div id="elf">
+				<img id="imgElf" src="elf_support.png"/>
+				<div id="instructions">
+					<span>House:</span><span>Present:</span><span>Name:</span>
+					<canvas id="canvasHouseClone"></canvas><img id="imgPresent"/><span id="name">Thomas</span>
+				</div>
+				<div id="confirm">
+					<div id="wrapperHouse" class="wrapper">
+						<canvas id="canvasHouse"></canvas>
+						<div>
+							<button id="acceptHouse" class="buttonConfirm confirmHouse" disabled>○ Yes</button>
+							<button id="rejectHouse" class="buttonConfirm confirmHouse" disabled>☓ No</button>
+						</div>
+					</div>
+					<div id="wrapperChoice" class="wrapper">
+						<img id="imgChoice" alt="プレセント"/>
+						<div>
+							<button id="acceptPresent" class="buttonConfirm confirmPresent" disabled>○ Yes</button>
+							<button id="rejectPresent" class="buttonConfirm confirmPresent" disabled>☓ No</button>
+						</div>
+					</div>
+					<div id="wrapperWriting" class="wrapper">
+						<canvas id="canvasWritten"></canvas>
+						<div>
+							<button id="acceptWriting" class="buttonConfirm confirmWriting" disabled>○ Yes</button>
+							<button id="rejectWriting" class="buttonConfirm confirmWriting" disabled>☓ No</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="border">
+		</div>
+		<div id="p2">
+			<div id="santa">
+				<div id="chooseHouse">
+					<img id="imgChooseHouse" src="santa_lost.png"/>
+					<button id="choiceHouse1" class="choiceHouse"><canvas/></canvas>
+					<button id="choiceHouse2" class="choiceHouse"><canvas/></canvas>
+					<button id="choiceHouse3" class="choiceHouse"><canvas/></canvas>
+					<button id="choiceHouse4" class="choiceHouse"><canvas/></canvas>
+				</div>
+				<div id="choosePresent">
+					<img id="imgChoosePresent" src="santa_searching.png"/>
+					<button id="choice1" class="choice"><img/></button>
+					<button id="choice2" class="choice"><img/></button>
+					<button id="choice3" class="choice"><img/></button>
+					<button id="choice4" class="choice"><img/></button>
+					<button id="choice5" class="choice"><img/></button>
+				</div>
+				<div id="writeName">
+					<img id="imgSantaWriting" src="santa_writing.png"/>
+					<canvas id="canvasWriting"></canvas>
+				</div>
+			</div>
+		</div>
+	</body>
+	<script type="module" src="santa_support_main.mjs"></script>
+</html>
